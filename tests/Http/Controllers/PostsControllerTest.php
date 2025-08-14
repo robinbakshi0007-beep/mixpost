@@ -8,6 +8,9 @@ use function Pest\Faker\fake;
 use Inovector\Mixpost\Models\User;
 use Inovector\Mixpost\Models\Post;
 use Carbon\Carbon;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
 
 beforeEach(function () {
     test()->user = User::factory()->create();

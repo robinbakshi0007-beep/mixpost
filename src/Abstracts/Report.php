@@ -22,7 +22,10 @@ abstract class Report implements ProviderReports
                 return $this->queryPeriod($query, $period);
             })
             ->orderBy('date', 'asc')
-            ->pluck('total', 'date');
+            ->get()
+            ->mapWithKeys(function ($item) {
+                return [(new Carbon($item->date))->toDateString() => $item->total];
+            });
 
         $period = match ($period) {
             '7_days' => CarbonPeriod::create(Carbon::now('UTC')->subDays(6), Carbon::now('UTC')),
@@ -30,7 +33,7 @@ abstract class Report implements ProviderReports
             '90_days' => CarbonPeriod::create(Carbon::now('UTC')->subDays(89), Carbon::now('UTC')),
         };
 
-        $dataset = collect($period)->map(function ($item) use ($report) {
+        $dataset = collect($period->toArray())->map(function ($item) use ($report) {
             $firstDate = $report->keys()->first();
 
             $total = Arr::get($report, $item->toDateString());

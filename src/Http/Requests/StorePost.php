@@ -20,6 +20,9 @@ class StorePost extends PostFormRequest
             $record->accounts()->attach($this->input('accounts', []));
             $record->tags()->attach($this->input('tags'));
             $record->versions()->createMany($this->input('versions'));
+            if ($this->input('post_conditions')) {
+                $record->conditions()->createMany($this->input('post_conditions'));
+            }
 
             return $record;
         });

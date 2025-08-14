@@ -22,6 +22,7 @@ import Tab from "../../Components/Navigation/Tab.vue";
 import SidebarIcon from "@/Icons/Sidebar.vue";
 import ChatBubbleBottomCenterText from "../../Icons/ChatBubbleBottomCenterText.vue";
 import ProLabel from "../../Components/Pro/ProLabel.vue";
+import PostConditions from "../../Components/Post/PostConditions.vue";
 
 const props = defineProps(['post', 'schedule_at', 'accounts', 'prefill']);
 
@@ -53,6 +54,7 @@ const form = useForm({
     accounts: post ? post.accounts.map(account => account.id) : [],
     versions: post ? post.versions : [versionObject(0, true, props.prefill.body)],
     tags: post ? post.tags : [],
+    conditions: post ? post.conditions : [],
     date: post ? post.scheduled_at.date : props.schedule_at.date,
     time: post ? post.scheduled_at.time : props.schedule_at.time,
 });
@@ -187,6 +189,7 @@ watch(form, debounce(() => {
                             </Alert>
 
                             <PostForm :form="form" :accounts="$page.props.accounts"/>
+                            <PostConditions v-if="post" :post-id="post.id" v-model="form.conditions" class="mt-lg"/>
                         </div>
                     </div>
                 </div>

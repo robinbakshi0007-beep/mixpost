@@ -51,6 +51,16 @@ class ProcessTwitterMetricsJob implements ShouldQueue
             ];
         });
 
-        Metric::upsert($data->toArray(), ['data'], ['account_id', 'date']);
+        $data->each(function ($item) {
+            Metric::updateOrCreate(
+                [
+                    'account_id' => $item['account_id'],
+                    'date' => $item['date'],
+                ],
+                [
+                    'data' => $item['data']
+                ]
+            );
+        });
     }
 }

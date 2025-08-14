@@ -91,6 +91,12 @@ Route::middleware([
             Route::delete('{tag}', [TagsController::class, 'destroy'])->name('delete');
         });
 
+        Route::prefix('post-conditions')->name('post.conditions.')->group(function () {
+            Route::post('/', [PostConditionsController::class, 'store'])->name('store');
+            Route::put('{condition}', [PostConditionsController::class, 'update'])->name('update');
+            Route::delete('{condition}', [PostConditionsController::class, 'destroy'])->name('delete');
+        });
+
         Route::prefix('settings')->name('settings.')->group(function () {
             Route::get('/', [SettingsController::class, 'index'])->name('index');
             Route::put('/', [SettingsController::class, 'update'])->name('update');

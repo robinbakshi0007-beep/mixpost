@@ -66,6 +66,11 @@ class Post extends Model
             ->orderByPivot('id');
     }
 
+    public function conditions(): HasMany
+    {
+        return $this->hasMany(PostCondition::class, 'post_id', 'id');
+    }
+
     public function scopeFailed(Builder $query): Builder
     {
         return $query->where('status', PostStatus::FAILED->value);

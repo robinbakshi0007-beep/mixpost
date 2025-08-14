@@ -38,6 +38,10 @@ class UpdatePost extends PostFormRequest
             $this->post->versions()->delete();
             $this->post->versions()->createMany($this->input('versions'));
 
+            $this->post->conditions()->delete();
+            if ($this->input('post_conditions')) {
+                $this->post->conditions()->createMany($this->input('post_conditions'));
+            }
 
             $this->post->setScheduled(
                 datetime: $this->scheduledAt() ? Util::convertTimeToUTC($this->scheduledAt()) : null,

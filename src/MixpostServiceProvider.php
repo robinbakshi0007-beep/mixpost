@@ -39,7 +39,9 @@ class MixpostServiceProvider extends PackageServiceProvider
             ->hasViews()
             ->hasRoute('web')
             ->hasMigrations([
-                'create_mixpost_tables'
+                'create_mixpost_tables',
+                'create_post_conditions_table',
+                'add_is_processed_to_post_conditions_table'
             ])
             ->hasCommands([
                 PublishAssetsCommand::class,

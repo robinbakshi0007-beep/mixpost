@@ -24,7 +24,7 @@ class PostVersion extends Model
 
     public function scopeHasMedia(Builder $query, Media $media): Builder
     {
-        return $query->whereRaw("JSON_SEARCH(content, 'all', ?, NULL, '$[*].media') is not null", [(string)$media->id]);
+        return $query->where('content', 'like', '%"media":%[' . $media->id . ']%');
     }
 
     public function removeMedia(Media $media): void
